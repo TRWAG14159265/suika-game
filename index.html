@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="大西瓜" />
+  <meta name="theme-color" content="#1a1033" />
+  <title>合成大西瓜 — Suika Game</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top HUD -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">🍉</span>
+        <div>
+          <h1>合成大西瓜</h1>
+          <span class="sub">SUIKA DROP</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="重新開始" title="重新開始">↻</button>
+      </div>
+    </header>
+
+    <!-- Score + Next Fruit Strip -->
+    <section class="stats-row">
+      <div class="stat-box">
+        <span class="label">SCORE</span>
+        <strong id="scoreVal">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">BEST</span>
+        <strong id="bestVal" class="gold">0</strong>
+      </div>
+      <div class="next-box">
+        <span class="label">NEXT</span>
+        <canvas id="nextCanvas" width="44" height="44"></canvas>
+      </div>
+    </section>
+
+    <!-- Main Physics Jar -->
+    <main class="stage">
+      <div id="jarFrame" class="jar-frame">
+        <canvas id="gameCanvas" width="380" height="520"></canvas>
+        <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+        <!-- Overlay -->
+        <div id="overlay" class="overlay visible">
+          <div class="overlay-card">
+            <div class="overlay-fruits" aria-hidden="true">🍒🍓🍇🍊🍎🍑🍈🍉</div>
+            <h2 id="overlayTitle">合成大西瓜</h2>
+            <p id="overlayDesc">左右滑動瞄準、放開手指落下水果！<br>兩個相同水果碰撞就會合成更大的水果。</p>
+            <div id="resultBox" class="result-box hidden">
+              <div><span>最終分數</span><strong id="resScore">0</strong></div>
+              <div><span>最高紀錄</span><strong id="resBest">0</strong></div>
+              <div><span>最大水果</span><strong id="resMaxFruit">🍒</strong></div>
+            </div>
+            <button id="btnPlay" class="primary-btn" type="button">開始遊戲</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Evolution Ladder Footer -->
+    <footer class="evo-bar" aria-label="水果合成順序">
+      <div id="evoStrip" class="evo-strip"></div>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

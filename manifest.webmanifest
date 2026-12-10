@@ -1,0 +1,19 @@
+{
+  "name": "合成大西瓜 — Suika Game",
+  "short_name": "大西瓜",
+  "description": "專為 iPhone 觸控打造的物理水果合成遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1033",
+  "theme_color": "#1a1033",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
